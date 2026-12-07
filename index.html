@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PetNanny — у каждого питомца должна быть своя няня</title>
+  <meta name="claude:search" content="Лендинг сервиса пэт-нянь PetNanny: поиск няни для кошки или собаки и анкета для тех, кто хочет стать няней. Сиреневые пятна, рыжий кот, поляроид с корги, карточки услуг — передержка, выгул, визит домой, сопровождение к врачу. Кнопки открывают окна с формой заявки. Похож на маркетплейс вроде Rover.">
+  <meta name="description" content="Найдите надёжную пэт-няню в Москве: передержка, выгул, визиты домой и сопровождение к врачу. Или начните подрабатывать с любимыми животными.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-paw" viewBox="0 0 32 32"><ellipse cx="7" cy="13" rx="3.2" ry="4"/><ellipse cx="12.5" cy="6.8" rx="3.2" ry="4.2"/><ellipse cx="19.5" cy="6.8" rx="3.2" ry="4.2"/><ellipse cx="25" cy="13" rx="3.2" ry="4"/><path d="M16 14c-4.6 0-9.2 6.8-9.2 10.3 0 2.6 2 3.7 4.3 3.7 2 0 3.1-.9 4.9-.9s2.9.9 4.9.9c2.3 0 4.3-1.1 4.3-3.7C25.2 20.8 20.6 14 16 14z"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2c.6 5 2.6 8.4 10 10-7.4 1.6-9.4 5-10 10-.6-5-2.6-8.4-10-10 7.4-1.6 9.4-5 10-10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-rays" viewBox="0 0 40 40"><path d="M8 30 14 8M20 32 34 14M24 38h12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a class="logo" href="#top" aria-label="PetNanny — на главную">
+        <svg class="logo__icon" aria-hidden="true"><use href="#i-paw"/></svg>
+        <span>PetNanny</span>
+      </a>
+
+      <nav class="nav" aria-label="Основное меню">
+        <ul class="nav__list">
+          <li class="nav__item nav__item--dropdown">
+            <button class="nav__link nav__toggle" type="button" aria-expanded="false" aria-controls="services-menu">
+              Услуги <svg class="nav__chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+            </button>
+            <ul class="dropdown" id="services-menu">
+              <li><button type="button" class="dropdown__link" data-open="owner" data-service="Передержка">Передержка</button></li>
+              <li><button type="button" class="dropdown__link" data-open="owner" data-service="Выгул и прогулки">Выгул и прогулки</button></li>
+              <li><button type="button" class="dropdown__link" data-open="owner" data-service="Визит домой">Визит домой</button></li>
+              <li><button type="button" class="dropdown__link" data-open="owner" data-service="Сопровождение к врачу">Сопровождение к врачу</button></li>
+              <li><a class="dropdown__link dropdown__link--all" href="#services">Все услуги</a></li>
+            </ul>
+          </li>
+          <li class="nav__item"><a class="nav__link" href="#how">Как это работает</a></li>
+          <li class="nav__item"><a class="nav__link" href="#safety">Безопасность</a></li>
+          <li class="nav__item"><a class="nav__link" href="#reviews">Отзывы</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <button class="btn btn--outline btn--sm header__sitter" type="button" data-open="sitter">Стать няней</button>
+        <button class="btn btn--primary btn--sm" type="button" data-open="owner">Найти няню <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+          <svg aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav aria-label="Мобильное меню">
+        <a class="mobile-menu__link" href="#services">Услуги</a>
+        <a class="mobile-menu__link" href="#how">Как это работает</a>
+        <a class="mobile-menu__link" href="#safety">Безопасность</a>
+        <a class="mobile-menu__link" href="#reviews">Отзывы</a>
+      </nav>
+      <div class="mobile-menu__actions">
+        <button class="btn btn--primary btn--block" type="button" data-open="owner">Найти няню <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button class="btn btn--outline btn--block" type="button" data-open="sitter">Стать няней</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <p class="city-badge"><span class="city-badge__dot" aria-hidden="true"></span>Сейчас в Москве</p>
+          <h1 class="hero__title">
+            У каждого питомца должна быть
+            <span class="hero__accent">своя&nbsp;няня<svg class="hero__oval" viewBox="0 0 300 80" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M18 46C14 22 90 8 168 9c70 1 122 12 120 32-2 22-70 34-150 33C66 73 22 64 18 46c-2-9 6-17 22-22" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><svg class="hero__rays" aria-hidden="true"><use href="#i-rays"/></svg></span>
+          </h1>
+          <p class="hero__lead">Найдите надёжного пэт-няню для своего хвостатого ребёнка или начните подрабатывать с любимыми животными</p>
+          <div class="hero__buttons">
+            <button class="btn btn--primary" type="button" data-open="owner">Найти няню <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <button class="btn btn--outline" type="button" data-open="sitter">Стать няней</button>
+          </div>
+          <!-- Цифра из макета, не реальная: заменить до публикации -->
+          <div class="social-proof">
+            <div class="avatars" aria-hidden="true">
+              <img src="img/avatar-1.jpg" alt="" width="36" height="36">
+              <img src="img/avatar-2.jpg" alt="" width="36" height="36">
+              <img src="img/avatar-3.jpg" alt="" width="36" height="36">
+              <img src="img/avatar-4.jpg" alt="" width="36" height="36">
+            </div>
+            <p class="social-proof__text"><b>150 000+</b> счастливых питомцев и&nbsp;их&nbsp;хозяев</p>
+          </div>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="hero__blob"></div>
+          <img class="hero__crown float" src="img/icons/crown.png" alt="" width="88" height="88">
+          <svg class="deco deco--dark hero__spark1 twinkle"><use href="#i-sparkle"/></svg>
+          <svg class="deco hero__spark2 twinkle"><use href="#i-sparkle"/></svg>
+          <svg class="deco deco--dark hero__flower"><use href="#i-sparkle"/></svg>
+          <div class="hero__photo parallax" data-speed="0.06">
+            <img src="img/hero-cat.jpg" alt="" width="1000" height="1100">
+          </div>
+          <div class="bubble float float--slow">Спокойствие за&nbsp;питомца&nbsp;— наша работа <svg class="bubble__heart"><use href="#i-heart"/></svg></div>
+          <figure class="polaroid">
+            <img src="img/polaroid-dog.jpg" alt="" width="500" height="500">
+            <figcaption>Пока ты занят, мы рядом <svg class="polaroid__heart"><use href="#i-heart"/></svg></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="safety" aria-label="Почему нам доверяют">
+      <ul class="trust reveal">
+        <li class="trust__item">
+          <svg class="trust__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>Проверенные няни и отзывы</span>
+        </li>
+        <li class="trust__item">
+          <svg class="trust__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="m9 11 2 2 4-4"/></svg>
+          <span>Забота, как о своём ребёнке</span>
+        </li>
+        <li class="trust__item">
+          <svg class="trust__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+          <span>Удобно и быстро в пару кликов</span>
+        </li>
+        <!-- «24/7» из макета: заменить до публикации, если поддержка работает не круглосуточно -->
+        <li class="trust__item">
+          <svg class="trust__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg>
+          <span>Поддержка 24/7 на всех этапах</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section how" id="how">
+      <div class="container how__grid">
+        <div>
+          <h2 class="section-title reveal">Как это работает?<svg class="section-title__rays" aria-hidden="true"><use href="#i-rays"/></svg></h2>
+          <ol class="steps">
+            <li class="step reveal">
+              <img class="step__icon" src="img/icons/step-search.png" alt="" width="96" height="96">
+              <p><b>1.</b> Найдите подходящую няню или предложите свои услуги</p>
+            </li>
+            <li class="step reveal">
+              <img class="step__icon" src="img/icons/step-calendar.png" alt="" width="96" height="96">
+              <p><b>2.</b> Обсудите детали и выберите удобное время</p>
+            </li>
+            <li class="step reveal">
+              <span class="step__icon step__icon--combo">
+                <img src="img/icons/step-phone.png" alt="" width="96" height="96">
+                <img class="step__badge" src="img/icons/step-check.png" alt="" width="40" height="40">
+              </span>
+              <p><b>3.</b> Забронируйте услугу и оплатите удобным способом</p>
+            </li>
+            <li class="step reveal">
+              <img class="step__icon" src="img/icons/step-cat.png" alt="" width="96" height="96">
+              <p><b>4.</b> Спокойно занимайтесь своими делами — мы присмотрим за питомцем</p>
+            </li>
+          </ol>
+        </div>
+        <div class="how__visual reveal" aria-hidden="true">
+          <p class="sticker">Ваш питомец в надёжных руках <svg class="sticker__heart"><use href="#i-heart"/></svg></p>
+          <div class="how__blob"></div>
+          <img class="how__cat" src="img/step-cat.jpg" alt="" width="400" height="400">
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="container services__grid">
+        <h2 class="section-title services__title reveal">Услуги для любых пушистых
+          <svg class="services__underline" viewBox="0 0 220 24" fill="none" aria-hidden="true"><path d="M4 14c40-8 90-12 140-9 26 2 48 4 72 2M60 20c30-4 70-6 110-3" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+        </h2>
+        <ul class="cards">
+          <li class="reveal">
+            <button class="card" type="button" data-open="owner" data-service="Передержка">
+              <img class="card__img" src="img/service-boarding.jpg" alt="Рыжий кот спит на полу" width="480" height="330" loading="lazy">
+              <span class="card__body"><span class="card__title">Передержка</span><span class="card__sub">на время поездки <svg class="card__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+            </button>
+          </li>
+          <li class="reveal">
+            <button class="card" type="button" data-open="owner" data-service="Выгул и прогулки">
+              <img class="card__img" src="img/service-walk.jpg" alt="Две собаки бегут по дороге" width="480" height="330" loading="lazy">
+              <span class="card__body"><span class="card__title">Выгул и прогулки <svg class="card__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+            </button>
+          </li>
+          <li class="reveal">
+            <button class="card" type="button" data-open="owner" data-service="Визит домой">
+              <img class="card__img" src="img/service-visit.jpg" alt="Пушистый кот сидит дома у окна" width="480" height="330" loading="lazy">
+              <span class="card__body"><span class="card__title">Визит домой <svg class="card__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+            </button>
+          </li>
+          <li class="reveal">
+            <button class="card" type="button" data-open="owner" data-service="Сопровождение к врачу">
+              <img class="card__img" src="img/service-vet.jpg" alt="Девушка гладит кота" width="480" height="330" loading="lazy">
+              <span class="card__body"><span class="card__title">Сопровождение к врачу <svg class="card__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+            </button>
+          </li>
+          <li class="reveal">
+            <button class="card card--more" type="button" data-open="owner" data-service="Другое">
+              <span class="card__plus" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+              <span class="card__title">И другие услуги <svg class="card__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Рейтинг, число отзывов и отзыв Ани из макета, не реальные: заменить до публикации -->
+    <section class="section reviews" id="reviews">
+      <div class="container reviews__grid">
+        <div class="rating reveal">
+          <h2 class="section-title section-title--sm">Нам доверяют <svg class="rating__heart" aria-hidden="true"><use href="#i-heart"/></svg></h2>
+          <div class="rating__card">
+            <p class="rating__score"><b>4.9</b>/5 <span class="stars" aria-label="5 звёзд из 5">★★★★★</span></p>
+            <p class="rating__note">на основе 50 000+ отзывов</p>
+          </div>
+          <div class="avatars avatars--sm" aria-hidden="true">
+            <img src="img/avatar-1.jpg" alt="" width="32" height="32">
+            <img src="img/avatar-2.jpg" alt="" width="32" height="32">
+            <img src="img/avatar-3.jpg" alt="" width="32" height="32">
+            <img src="img/avatar-4.jpg" alt="" width="32" height="32">
+            <img src="img/avatar-5.jpg" alt="" width="32" height="32">
+          </div>
+        </div>
+
+        <figure class="review reveal">
+          <div class="review__text">
+            <figcaption class="review__author"><img src="img/avatar-1.jpg" alt="" width="28" height="28">Аня, владелица кота Марсика</figcaption>
+            <blockquote>Сервис просто спасение! 🐱 Нашли няню за&nbsp;10&nbsp;минут, а&nbsp;Марсик был в&nbsp;полном порядке.</blockquote>
+          </div>
+          <img class="review__photo" src="img/review-cat.jpg" alt="Кот Марсик смотрит вверх" width="500" height="420" loading="lazy">
+        </figure>
+
+        <figure class="meme reveal" aria-label="Мем: когда нашёл идеальную няню">
+          <img src="img/meme-cat.jpg" alt="" width="640" height="480" loading="lazy">
+          <figcaption>Когда нашёл идеальную няню <svg class="meme__heart" aria-hidden="true"><use href="#i-heart"/></svg></figcaption>
+          <svg class="deco deco--dark meme__spark1" aria-hidden="true"><use href="#i-sparkle"/></svg>
+          <svg class="deco deco--dark meme__spark2 twinkle" aria-hidden="true"><use href="#i-sparkle"/></svg>
+        </figure>
+      </div>
+      <p class="container demo-note">Отзыв, рейтинг и число питомцев на этой странице — пример для демо, не настоящие данные.</p>
+    </section>
+
+    <section class="container cta-wrap">
+      <div class="cta reveal">
+        <img class="cta__dog" src="img/cta-dog.jpg" alt="" width="520" height="520" loading="lazy">
+        <svg class="deco deco--dark cta__spark twinkle" aria-hidden="true"><use href="#i-sparkle"/></svg>
+        <svg class="cta__heart-outline float" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>
+        <div class="cta__text">
+          <h2 class="cta__title">Готовы найти няню для своего питомца?</h2>
+          <p>Присоединяйтесь к PetNanny — пусть ваши питомцы будут в заботливых руках!</p>
+        </div>
+        <div class="cta__actions">
+          <button class="btn btn--primary" type="button" data-open="owner">Найти няню <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button class="link-btn" type="button" data-open="sitter">Или стать няней →</button>
+        </div>
+        <svg class="cta__paw" aria-hidden="true"><use href="#i-paw"/></svg>
+        <svg class="cta__rays" aria-hidden="true"><use href="#i-rays"/></svg>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a class="logo" href="#top" aria-label="PetNanny — наверх">
+        <svg class="logo__icon" aria-hidden="true"><use href="#i-paw"/></svg>
+        <span>PetNanny</span>
+      </a>
+      <nav class="footer__nav" aria-label="Меню в подвале">
+        <a href="#services">Услуги</a>
+        <a href="#how">Как это работает</a>
+        <a href="#safety">Безопасность</a>
+        <a href="#reviews">Отзывы</a>
+      </nav>
+      <!-- Адреса соцсетей пока не заданы: вписать в href -->
+      <div class="footer__social">
+        <a href="#" target="_blank" rel="noopener" aria-label="PetNanny в Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></a>
+        <a href="#" target="_blank" rel="noopener" aria-label="PetNanny во ВКонтакте"><svg viewBox="3.5 6 17 12" fill="currentColor"><path d="M6.79 7.3H4.05c.13 6.24 3.25 9.99 8.72 9.99h.31v-3.57c2.01.2 3.53 1.67 4.14 3.57h2.84c-.78-2.84-2.83-4.41-4.11-5.01 1.28-.74 3.08-2.54 3.51-4.98h-2.58c-.56 1.98-2.22 3.78-3.8 3.95V7.3H10.5v6.92c-1.6-.4-3.62-2.34-3.71-6.92Z"/></svg></a>
+        <a href="#" target="_blank" rel="noopener" aria-label="PetNanny в Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg></a>
+      </div>
+      <p class="footer__note">С заботой о ваших питомцах <svg aria-hidden="true"><use href="#i-heart"/></svg></p>
+    </div>
+  </footer>
+
+  <dialog class="modal" id="modal-owner" aria-labelledby="owner-title">
+    <form class="modal__form" method="dialog" data-form="owner">
+      <button class="modal__close" type="button" data-close aria-label="Закрыть"><svg><use href="#i-close"/></svg></button>
+      <div class="modal__step">
+        <h2 class="modal__title" id="owner-title">Найдём няню для вашего питомца</h2>
+        <p class="modal__lead">Заполните заявку — подберём няню в Москве и напишем вам в Telegram.</p>
+
+        <fieldset class="field">
+          <legend class="field__label">Кто ваш питомец?</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="pet" value="Кошка" required><span>🐱 Кошка</span></label>
+            <label class="chip"><input type="radio" name="pet" value="Собака"><span>🐶 Собака</span></label>
+            <label class="chip"><input type="radio" name="pet" value="Другое"><span>🐹 Другое</span></label>
+          </div>
+        </fieldset>
+
+        <label class="field">
+          <span class="field__label">Услуга</span>
+          <select name="service" required>
+            <option value="Передержка">Передержка на время поездки</option>
+            <option value="Выгул и прогулки">Выгул и прогулки</option>
+            <option value="Визит домой">Визит домой</option>
+            <option value="Сопровождение к врачу">Сопровождение к врачу</option>
+            <option value="Другое">Другое — опишу в комментарии</option>
+          </select>
+        </label>
+
+        <div class="field-row">
+          <label class="field"><span class="field__label">С какого числа</span><input type="date" name="from" required></label>
+          <label class="field"><span class="field__label">По какое</span><input type="date" name="to"></label>
+        </div>
+
+        <label class="field">
+          <span class="field__label">Район или метро</span>
+          <input type="text" name="area" placeholder="Например, Сокол" autocomplete="address-level3">
+        </label>
+
+        <div class="field-row">
+          <label class="field"><span class="field__label">Как вас зовут</span><input type="text" name="name" required autocomplete="given-name"></label>
+          <label class="field"><span class="field__label">Telegram или телефон</span><input type="text" name="contact" required placeholder="@nick или +7…" autocomplete="tel"></label>
+        </div>
+
+        <label class="field">
+          <span class="field__label">Комментарий <span class="field__optional">— необязательно</span></span>
+          <textarea name="comment" rows="2" placeholder="Например: кот Марсик, боится пылесоса, кормить 2 раза в день"></textarea>
+        </label>
+
+        <button class="btn btn--primary btn--block" type="submit">Отправить заявку <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+      <div class="modal__done" hidden>
+        <img src="img/icons/step-cat.png" alt="" width="96" height="96">
+        <h2 class="modal__title">Заявка принята!</h2>
+        <p class="modal__lead">Напишем вам в Telegram в течение часа и предложим няню.</p>
+        <button class="btn btn--primary btn--block" type="button" data-close>Отлично</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="modal-sitter" aria-labelledby="sitter-title">
+    <form class="modal__form" method="dialog" data-form="sitter">
+      <button class="modal__close" type="button" data-close aria-label="Закрыть"><svg><use href="#i-close"/></svg></button>
+      <div class="modal__step">
+        <h2 class="modal__title" id="sitter-title">Станьте няней PetNanny</h2>
+        <p class="modal__lead">Расскажите о себе — пригласим на знакомство и проверку.</p>
+
+        <fieldset class="field">
+          <legend class="field__label">С кем готовы работать?</legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="pets" value="Кошки"><span>🐱 Кошки</span></label>
+            <label class="chip"><input type="checkbox" name="pets" value="Собаки"><span>🐶 Собаки</span></label>
+            <label class="chip"><input type="checkbox" name="pets" value="Другие"><span>🐹 Другие</span></label>
+          </div>
+        </fieldset>
+
+        <label class="field">
+          <span class="field__label">Опыт с животными</span>
+          <select name="experience" required>
+            <option value="Свои питомцы">Есть свои питомцы</option>
+            <option value="Меньше года">Подрабатываю меньше года</option>
+            <option value="Больше года">Подрабатываю больше года</option>
+            <option value="Ветеринар или кинолог">Ветеринар, зоотехник или кинолог</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field__label">Район или метро, где удобно работать</span>
+          <input type="text" name="area" placeholder="Например, Сокол, Аэропорт">
+        </label>
+
+        <div class="field-row">
+          <label class="field"><span class="field__label">Как вас зовут</span><input type="text" name="name" required autocomplete="given-name"></label>
+          <label class="field"><span class="field__label">Telegram или телефон</span><input type="text" name="contact" required placeholder="@nick или +7…" autocomplete="tel"></label>
+        </div>
+
+        <button class="btn btn--primary btn--block" type="submit">Отправить анкету <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+      <div class="modal__done" hidden>
+        <img src="img/icons/step-search.png" alt="" width="96" height="96">
+        <h2 class="modal__title">Анкета у нас!</h2>
+        <p class="modal__lead">Напишем вам в Telegram в течение дня и договоримся о знакомстве.</p>
+        <button class="btn btn--primary btn--block" type="button" data-close>Отлично</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
