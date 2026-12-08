@@ -23,7 +23,10 @@ function setDropdown(open) {
   dropdownToggle.setAttribute('aria-expanded', String(open));
 }
 
-dropdownToggle.addEventListener('click', () => setDropdown(!dropdownItem.classList.contains('is-open')));
+dropdownToggle.addEventListener('click', (event) => {
+  const isMouseClickOnHoverDevice = event.detail > 0 && matchMedia('(hover: hover)').matches;
+  setDropdown(isMouseClickOnHoverDevice || !dropdownItem.classList.contains('is-open'));
+});
 dropdownItem.addEventListener('mouseenter', () => { if (matchMedia('(hover: hover)').matches) setDropdown(true); });
 dropdownItem.addEventListener('mouseleave', () => { closeTimer = setTimeout(() => setDropdown(false), 200); });
 dropdownItem.addEventListener('keydown', (event) => {
@@ -63,6 +66,7 @@ const modals = { owner: document.getElementById('modal-owner'), sitter: document
 function resetModal(modal) {
   const form = modal.querySelector('form');
   form.reset();
+  if (modal === modals.owner) ownerDateTo.min = today;
   form.querySelector('.modal__step').hidden = false;
   form.querySelector('.modal__done').hidden = true;
 }
@@ -73,6 +77,10 @@ document.querySelectorAll('[data-open]').forEach((trigger) => {
     resetModal(modal);
     if (trigger.dataset.service) modal.querySelector('[name="service"]').value = trigger.dataset.service;
     modal.showModal();
+    modal.addEventListener('close', () => {
+      if (trigger.closest('.dropdown')) dropdownToggle.focus();
+      if (trigger.closest('.mobile-menu')) burger.focus();
+    }, { once: true });
   });
 });
 
@@ -91,7 +99,8 @@ Object.values(modals).forEach((modal) => {
 
 const ownerDateFrom = modals.owner.querySelector('[name="from"]');
 const ownerDateTo = modals.owner.querySelector('[name="to"]');
-const today = new Date().toISOString().slice(0, 10);
+const now = new Date();
+const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 ownerDateFrom.min = today;
 ownerDateTo.min = today;
 ownerDateFrom.addEventListener('change', () => { ownerDateTo.min = ownerDateFrom.value || today; });
