@@ -1,3 +1,4 @@
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzs_wEDkXYybaA4rqrAIJqa8lbnArEuWpO_oXtiDi5Zva-DjABElYHGW019EMGyDguvLw/exec';
 const header = document.querySelector('.header');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -69,6 +70,7 @@ function resetModal(modal) {
   if (modal === modals.owner) ownerDateTo.min = today;
   form.querySelector('.modal__step').hidden = false;
   form.querySelector('.modal__done').hidden = true;
+  form.querySelector('.modal__error').hidden = true;
 }
 
 document.querySelectorAll('[data-open]').forEach((trigger) => {
@@ -88,12 +90,30 @@ Object.values(modals).forEach((modal) => {
   modal.addEventListener('click', (event) => {
     if (event.target === modal || event.target.closest('[data-close]')) modal.close();
   });
-  modal.querySelector('form').addEventListener('submit', (event) => {
+  modal.querySelector('form').addEventListener('submit', async (event) => {
     event.preventDefault();
     const form = event.currentTarget;
-    form.querySelector('.modal__step').hidden = true;
-    form.querySelector('.modal__done').hidden = false;
-    form.querySelector('.modal__done button').focus();
+    const submit = form.querySelector('[type="submit"]');
+    const error = form.querySelector('.modal__error');
+    const data = new FormData(form);
+    const payload = { form: form.dataset.form, ...Object.fromEntries(data) };
+    if (data.has('pets')) payload.pets = data.getAll('pets').join(', ');
+
+    submit.disabled = true;
+    error.hidden = true;
+    try {
+      const response = await fetch(SHEET_URL, { method: 'POST', body: JSON.stringify(payload) });
+      const result = await response.json();
+      if (!result.ok) throw new Error(result.error);
+      form.querySelector('.modal__step').hidden = true;
+      form.querySelector('.modal__done').hidden = false;
+      form.querySelector('.modal__done button').focus();
+    } catch (err) {
+      console.error('Заявка не отправилась', err);
+      error.hidden = false;
+    } finally {
+      submit.disabled = false;
+    }
   });
 });
 

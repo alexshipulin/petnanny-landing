@@ -451,6 +451,9 @@ section[id], main [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 .chip input:checked + span { background: var(--c-navy); border-color: var(--c-navy); color: #fff; }
 .chip input:focus-visible + span { box-shadow: var(--focus); }
 
+.modal__error { margin: 0 0 12px; padding: 12px 14px; border-radius: 12px; background: #FDECEA; color: #A32A1D; font-size: 14px; font-weight: 600; }
+.btn:disabled { opacity: .6; cursor: progress; }
+
 /* Motion */
 .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
 .reveal.is-visible { opacity: 1; transform: none; }
