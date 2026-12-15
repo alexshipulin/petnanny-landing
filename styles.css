@@ -102,7 +102,9 @@ section[id], main [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
   position: sticky; top: 0; z-index: 50;
   transition: background-color .25s, box-shadow .25s;
 }
-.header.is-scrolled { background: rgba(253, 244, 239, .92); backdrop-filter: blur(12px); box-shadow: 0 1px 0 rgba(26, 23, 44, .06); }
+.header.is-scrolled { box-shadow: 0 1px 0 rgba(26, 23, 44, .06); }
+/* Blur sits on a pseudo-element: backdrop-filter on .header itself would trap the fixed mobile menu inside the header box */
+.header.is-scrolled::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(253, 244, 239, .92); backdrop-filter: blur(12px); }
 .header__inner { display: flex; align-items: center; gap: 32px; height: var(--header-h); }
 
 .logo { display: inline-flex; align-items: center; gap: 10px; font-size: 26px; font-weight: 800; color: var(--c-ink); letter-spacing: -.02em; }
