@@ -146,4 +146,4 @@ const sectionObserver = new IntersectionObserver((entries) => {
   });
 }, { rootMargin: '-45% 0px -50% 0px' });
 
-['how', 'safety', 'reviews', 'services'].forEach((id) => sectionObserver.observe(document.getElementById(id)));
+['how', 'safety', 'services'].forEach((id) => sectionObserver.observe(document.getElementById(id)));
